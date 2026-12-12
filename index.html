@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cổng Luyện Dịch Nối Tiếp &amp; Dịch Nhìn Văn Bản</title>
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --sight-accent: #7c3aed;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-bottom: 48px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 22px 16px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .alert-banner {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .alert-warning {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .alert-closed {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-sight {
+      border-left: 4px solid var(--sight-accent);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-en {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-vi {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-sight {
+      background-color: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-group label span {
+      color: var(--danger);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .section-divider {
+      margin: 28px 0 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    button {
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s, opacity 0.15s, transform 0.05s;
+      user-select: none;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background-color: #cbd5e1 !important;
+      color: #475569 !important;
+    }
+
+    .btn-listen {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-listen:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-listen.playing {
+      background-color: var(--warning);
+    }
+
+    .btn-record {
+      background-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .btn-record:hover:not(:disabled) {
+      background-color: #dc2626;
+    }
+
+    .btn-stop-record {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 1.05rem;
+      background-color: var(--success);
+      color: #ffffff;
+      margin-top: 12px;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.22);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: #15803d;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .listen-counter {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .timer-badge {
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #5b21b6;
+      background: #ede9fe;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid #ddd6fe;
+    }
+
+    .timer-badge.urgent {
+      color: #991b1b;
+      background: #fee2e2;
+      border-color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+
+    .vocab-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .vocab-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .vocab-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vocab-tag {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .sight-passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sight-passage-box.active {
+      background: #ffffff;
+      border-color: var(--sight-accent);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+      display: block;
+    }
+
+    .sight-placeholder {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .sight-placeholder strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sight-text {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--primary);
+      text-align: justify;
+    }
+
+    .record-area {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .record-status {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .record-status.recording {
+      color: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+
+    .record-status.done {
+      color: var(--success);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    audio {
+      width: 100%;
+      height: 38px;
+      border-radius: 8px;
+    }
+
+    .submit-feedback {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .submit-feedback.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .submit-feedback.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cổng Luyện Dịch Nối Tiếp &amp; Dịch Nhìn Văn Bản</h1>
+      <p>Phần 1 &amp; 2: Nghe dịch nối tiếp (tối đa 3 lượt/đoạn) • Phần 3: Dịch nhìn văn bản (2 phút, thu 1 lần)</p>
+    </header>
+
+    <div id="protocolWarning" class="alert-banner alert-warning">
+      ⚠️ Cảnh báo: Bạn đang mở tệp trực tiếp từ máy tính (<code>file:///</code>). Trình duyệt có thể chặn micro hoặc tính năng nộp bài. Vui lòng truy cập qua đường dẫn <strong>HTTPS (GitHub Pages)</strong>.
+    </div>
+
+    <div id="closedBanner" class="alert-banner alert-closed">
+      Cổng Làm Bài Đang Đóng. Thời gian làm bài thi / luyện tập đã kết thúc hoặc chưa mở.
+    </div>
+
+    <main id="examContainer">
+      <!-- Thông tin sinh viên -->
+      <section class="card">
+        <div class="card-title">Thông tin sinh viên</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="className">Lớp học <span>*</span></label>
+            <input type="text" id="className" placeholder="VD: NNA-K64" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="fullName">Họ và tên <span>*</span></label>
+            <input type="text" id="fullName" placeholder="VD: Nguyễn Văn A" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="studentId">Mã sinh viên <span>*</span></label>
+            <input type="text" id="studentId" placeholder="VD: 102456" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <!-- Phần 1 & 2: Dịch nối tiếp -->
+      <div id="segmentsList"></div>
+
+      <!-- Phần 3: Dịch nhìn văn bản (Sight Translation) -->
+      <div class="section-divider">Phần 3: Dịch Nhìn Văn Bản — Sight Translation (2 phút / đoạn)</div>
+      <div id="sightList"></div>
+
+      <!-- Nộp bài -->
+      <section class="card">
+        <button type="button" id="submitBtn" class="btn-submit" onclick="submitAllRecordings()">
+          Nộp Toàn Bộ Bài Thu Âm
+        </button>
+        <div id="submitFeedback" class="submit-feedback"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. CẤU HÌNH HỆ THỐNG
+    // ==========================================
+    const IS_EXAM_OPEN = true; // Đổi thành false để đóng cổng làm bài
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwG60l4wvVtWYp6O3f426PTeyTrpnweINHMBzVuQCQC8r7tBkaZzXJOcjmfznpUt4_K/exec";
+    const MAX_LISTEN_COUNT = 3;
+    const SPEECH_RATE = 0.7;
+    const SIGHT_DURATION_SECONDS = 120; // 2 phút
+    const EXAM_STORAGE_PREFIX = "ci_sight_v1_";
+
+    // ==========================================
+    // 2. DỮ LIỆU ĐỀ BÀI DỊCH NỐI TIẾP (10 ĐOẠN)
+    // ==========================================
+    const segmentsData = [
+      {
+        id: 1,
+        lang: "en-GB",
+        directionLabel: "Đoạn 1 (Anh → Việt)",
+        script: "Our team recently completed a market survey to understand customer expectations. The results will guide our strategy for the next quarter.",
+        vocab: "market survey: khảo sát thị trường, customer expectations: kỳ vọng của khách hàng, guide our strategy: định hướng chiến lược, next quarter: quý tới"
+      },
+      {
+        id: 2,
+        lang: "en-GB",
+        directionLabel: "Đoạn 2 (Anh → Việt)",
+        script: "The university has introduced a mentorship program to support first-year students. Many participants said the program helped them adjust to campus life more easily.",
+        vocab: "mentorship program: chương trình cố vấn / hướng dẫn, participants: người tham gia, adjust to campus life: thích nghi với cuộc sống đại học"
+      },
+      {
+        id: 3,
+        lang: "en-GB",
+        directionLabel: "Đoạn 3 (Anh → Việt)",
+        script: "Doctors warn that sitting for long hours can increase the risk of back problems. They recommend taking short breaks every hour to stretch and move around.",
+        vocab: "increase the risk of: làm tăng nguy cơ, back problems: các vấn đề về lưng, take short breaks: nghỉ giải lao ngắn, stretch: vươn vai / giãn cơ"
+      },
+      {
+        id: 4,
+        lang: "en-GB",
+        directionLabel: "Đoạn 4 (Anh → Việt)",
+        script: "Several research groups are studying changes in coastal water quality. Their findings will help the government create better protection policies.",
+        vocab: "coastal water quality: chất lượng nước ven biển, findings: kết quả nghiên cứu, protection policies: chính sách bảo vệ"
+      },
+      {
+        id: 5,
+        lang: "en-GB",
+        directionLabel: "Đoạn 5 (Anh → Việt)",
+        script: "The city has renovated several historical buildings to promote cultural tourism. Visitors can now join guided tours that explain the stories behind each site.",
+        vocab: "renovate: trùng tu / cải tạo, cultural tourism: du lịch văn hóa, guided tours: tour tham quan có hướng dẫn viên, site: địa danh / di tích"
+      },
+      {
+        id: 6,
+        lang: "vi-VN",
+        directionLabel: "Đoạn 6 (Việt → Anh)",
+        script: "Máy chủ mới giúp hệ thống xử lý dữ liệu nhanh hơn đáng kể. Điều này cho phép công ty cung cấp dịch vụ ổn định hơn cho khách hàng.",
+        vocab: "máy chủ: server, xử lý dữ liệu: process data, đáng kể: significantly, dịch vụ ổn định: reliable / stable service"
+      },
+      {
+        id: 7,
+        lang: "vi-VN",
+        directionLabel: "Đoạn 7 (Việt → Anh)",
+        script: "Chúng tôi vừa ký một thỏa thuận hợp tác với một đối tác nước ngoài để mở rộng mạng lưới phân phối. Dự án dự kiến bắt đầu triển khai vào đầu năm sau.",
+        vocab: "thỏa thuận hợp tác: cooperation agreement, đối tác nước ngoài: foreign partner, mạng lưới phân phối: distribution network, triển khai: launch / implement"
+      },
+      {
+        id: 8,
+        lang: "vi-VN",
+        directionLabel: "Đoạn 8 (Việt → Anh)",
+        script: "Tuyến xe buýt mới giúp cư dân di chuyển đến trung tâm thành phố thuận tiện hơn. Nó cũng góp phần giảm lượng xe cá nhân trên đường.",
+        vocab: "tuyến xe buýt: bus route, cư dân: residents, góp phần: contribute to, xe cá nhân: private vehicles"
+      },
+      {
+        id: 9,
+        lang: "vi-VN",
+        directionLabel: "Đoạn 9 (Việt → Anh)",
+        script: "Nhiều bậc cha mẹ lo lắng về thời gian con cái họ dành cho thiết bị điện tử. Họ đang tìm cách giúp trẻ cân bằng giữa học tập và giải trí.",
+        vocab: "thiết bị điện tử: electronic devices, cân bằng giữa... và...: balance between... and..., học tập và giải trí: study and leisure / entertainment"
+      },
+      {
+        id: 10,
+        lang: "vi-VN",
+        directionLabel: "Đoạn 10 (Việt → Anh)",
+        script: "Giáo viên đang áp dụng nhiều phương pháp giảng dạy mới để tăng sự tham gia của học sinh. Họ nhận thấy rằng học sinh chủ động hơn khi được làm việc theo nhóm.",
+        vocab: "phương pháp giảng dạy: teaching methods, sự tham gia: engagement / participation, chủ động: proactive / active, làm việc theo nhóm: work in groups"
+      }
+    ];
+
+    // ==========================================
+    // 3. DỮ LIỆU ĐỀ BÀI DỊCH NHÌN VĂN BẢN (B1-B2)
+    // ==========================================
+    const sightData = [
+      {
+        id: "sight_1",
+        fileKey: "Sight1_AnhViet",
+        directionLabel: "Sight Translation 1 (Anh → Việt)",
+        topicLabel: "Kinh tế – Xã hội (B1–B2 • ~155 từ)",
+        text: "In recent years, remote work has become much more common across many industries. Thanks to faster internet connections and digital communication tools, thousands of employees can now complete their daily tasks from home instead of commuting to a traditional office. This shift brings clear financial benefits for both companies and workers. Businesses can reduce expenses on office space and electricity, while employees save both time and money on daily transportation. However, remote work also creates new challenges for local economies. Small restaurants, coffee shops, and convenience stores in busy business districts have noticed a sharp drop in customers during weekdays. At the same time, many workers find it harder to separate their professional duties from their personal lives. Moreover, young staff members sometimes feel isolated when they rarely meet their colleagues in person. As a result, companies are now trying to find a balanced hybrid model that supports employee flexibility while keeping workplace teamwork strong.",
+        vocab: "commute: đi lại giữa nhà và nơi làm việc, business districts: khu trung tâm văn phòng, sharp drop: sự sụt giảm mạnh, professional duties: nhiệm vụ công việc, isolated: cô lập / tách biệt, hybrid model: mô hình làm việc kết hợp"
+      },
+      {
+        id: "sight_2",
+        fileKey: "Sight2_VietAnh",
+        directionLabel: "Sight Translation 2 (Việt → Anh)",
+        topicLabel: "Kinh tế – Xã hội (B1–B2 • ~160 từ)",
+        text: "Ngày nay, người tiêu dùng trẻ ngày càng quan tâm đến tác động của việc mua sắm đối với môi trường. Thay vì chọn đồ nhựa dùng một lần giá rẻ, nhiều bạn trẻ sẵn sàng trả cao hơn cho các sản phẩm thân thiện với thiên nhiên như túi vải hoặc bao bì tái chế. Xu hướng tiêu dùng xanh này không chỉ giúp giảm rác thải sinh hoạt mà còn thúc đẩy doanh nghiệp thay đổi quy trình sản xuất. Nhiều chuỗi cửa hàng lớn đã bắt đầu hạn chế ống hút nhựa và khuyến khích khách hàng mang theo ly cá nhân để được giảm giá. Tuy nhiên, chi phí sản xuất cao vẫn là rào cản khiến giá sản phẩm xanh chưa phù hợp với người thu nhập thấp. Vì vậy, sự hỗ trợ từ chính phủ và ý thức cộng đồng sẽ quyết định việc nhân rộng lối sống bền vững này.",
+        vocab: "single-use plastic: nhựa dùng một lần, eco-friendly: thân thiện với môi trường, recycled packaging: bao bì tái chế, household waste: rác thải sinh hoạt, production process: quy trình sản xuất, sustainable lifestyle: lối sống bền vững"
+      }
+    ];
+
+    // ==========================================
+    // 4. QUẢN LÝ TRẠNG THÁI & KHỞI TẠO
+    // ==========================================
+    const recordingsMap = {}; // Lưu { blob, mimeType, url } theo key
+    let activeRecorder = null;
+    let activeRecordingKey = null;
+    let activeSightTimer = null;
+    let currentPlayingId = null;
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if ("speechSynthesis" in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function initApp() {
+      if (window.location.protocol === "file:") {
+        document.getElementById("protocolWarning").style.display = "block";
+      }
+
+      if (!IS_EXAM_OPEN) {
+        document.getElementById("closedBanner").style.display = "block";
+        document.getElementById("examContainer").style.display = "none";
+        return;
+      }
+
+      renderSegments();
+      renderSightSections();
+    }
+
+    function getListenCount(segmentId) {
+      const val = localStorage.getItem(EXAM_STORAGE_PREFIX + "listen_" + segmentId);
+      return val ? parseInt(val, 10) : 0;
+    }
+
+    function incrementListenCount(segmentId) {
+      const current = getListenCount(segmentId);
+      const updated = Math.min(MAX_LISTEN_COUNT, current + 1);
+      localStorage.setItem(EXAM_STORAGE_PREFIX + "listen_" + segmentId, String(updated));
+      updateListenUI(segmentId);
+    }
+
+    function updateListenUI(segmentId) {
+      const used = getListenCount(segmentId);
+      const remaining = Math.max(0, MAX_LISTEN_COUNT - used);
+      const counterEl = document.getElementById(`counter-${segmentId}`);
+      const btnEl = document.getElementById(`playBtn-${segmentId}`);
+
+      if (counterEl) {
+        counterEl.textContent = `Lượt nghe còn lại: ${remaining}/${MAX_LISTEN_COUNT}`;
+      }
+      if (btnEl && remaining <= 0) {
+        btnEl.disabled = true;
+        btnEl.textContent = "Đã hết lượt nghe";
+        btnEl.classList.remove("playing");
+      }
+    }
+
+    function isSightUsed(sightId) {
+      return localStorage.getItem(EXAM_STORAGE_PREFIX + "used_" + sightId) === "1";
+    }
+
+    function markSightUsed(sightId) {
+      localStorage.setItem(EXAM_STORAGE_PREFIX + "used_" + sightId, "1");
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderSegments() {
+      const container = document.getElementById("segmentsList");
+      let html = "";
+
+      segmentsData.forEach((seg, index) => {
+        if (index === 0) {
+          html += `<div class="section-divider">Phần 1: Dịch Nối Tiếp Anh – Việt (Đoạn 1 – 5)</div>`;
+        } else if (index === 5) {
+          html += `<div class="section-divider">Phần 2: Dịch Nối Tiếp Việt – Anh (Đoạn 6 – 10)</div>`;
+        }
+
+        const isEn = seg.lang.startsWith("en");
+        const key = `seg_${seg.id}`;
+        const vocabItems = seg.vocab
+          .split(",")
+          .map(v => v.trim())
+          .filter(Boolean)
+          .map(v => `<span class="vocab-tag">${v}</span>`)
+          .join("");
+
+        html += `
+          <article class="card" id="card-${key}">
+            <div class="card-title">
+              <span>${seg.directionLabel}</span>
+              <span class="badge ${isEn ? "badge-en" : "badge-vi"}">
+                ${isEn ? "Giọng Anh - Anh (0.7x)" : "Giọng Tiếng Việt (0.7x)"}
+              </span>
+            </div>
+
+            <div class="controls-row">
+              <button type="button" id="playBtn-${seg.id}" class="btn-listen" onclick="togglePlayAudio(${seg.id})">
+                ▶ Nghe đoạn ${seg.id}
+              </button>
+              <span id="counter-${seg.id}" class="listen-counter">
+                Lượt nghe còn lại: ${MAX_LISTEN_COUNT}/${MAX_LISTEN_COUNT}
+              </span>
+            </div>
+
+            <div class="vocab-box">
+              <span class="vocab-label">Từ vựng gợi ý</span>
+              <div class="vocab-tags">${vocabItems}</div>
+            </div>
+
+            <div class="record-area">
+              <div class="controls-row" style="margin-bottom: 0;">
+                <button type="button" id="recBtn-${key}" class="btn-record" onclick="startConsecutiveRecording(${seg.id})">
+                  ● Bắt đầu thu âm
+                </button>
+                <button type="button" id="stopRecBtn-${key}" class="btn-stop-record" onclick="stopCurrentRecording('${key}')" disabled>
+                  ■ Dừng thu
+                </button>
+                <span id="recStatus-${key}" class="record-status">Chưa có bản thu</span>
+              </div>
+              <audio id="audioPreview-${key}" controls style="display: none;"></audio>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      segmentsData.forEach(seg => updateListenUI(seg.id));
+    }
+
+    function renderSightSections() {
+      const container = document.getElementById("sightList");
+      let html = "";
+
+      sightData.forEach(item => {
+        const used = isSightUsed(item.id);
+        const vocabItems = item.vocab
+          .split(",")
+          .map(v => v.trim())
+          .filter(Boolean)
+          .map(v => `<span class="vocab-tag">${v}</span>`)
+          .join("");
+
+        const titleMsg = used
+          ? "Phần thi này đã hoàn thành và văn bản đã được đóng lại."
+          : "Văn bản nguồn đang được ẩn để đảm bảo tính khách quan.";
+        const subMsg = used
+          ? "Bạn chỉ được thực hiện phần dịch nhìn này 1 lần duy nhất."
+          : 'Bấm "● Bắt đầu thu âm" bên dưới: văn bản sẽ xuất hiện ngay lập tức và đồng hồ đếm ngược 02:00 sẽ bắt đầu.';
+
+        html += `
+          <article class="card card-sight" id="card-${item.id}">
+            <div class="card-title">
+              <span>${item.directionLabel}</span>
+              <span class="badge badge-sight">${item.topicLabel}</span>
+            </div>
+
+            <div class="controls-row">
+              <span id="timer-${item.id}" class="timer-badge">
+                ⏱ Thời gian còn lại: ${used ? "00:00" : formatSeconds(SIGHT_DURATION_SECONDS)}
+              </span>
+              <span class="listen-counter">Quy chế: Ẩn đề trước khi thu • Giới hạn 1 lượt</span>
+            </div>
+
+            <div class="sight-passage-box" id="passageBox-${item.id}">
+              <div class="sight-placeholder" id="placeholder-${item.id}">
+                <strong>${titleMsg}</strong>
+                <span>${subMsg}</span>
+              </div>
+              <p class="sight-text" id="sightText-${item.id}" style="display: none;"></p>
+            </div>
+
+            <div class="vocab-box">
+              <span class="vocab-label">Từ vựng gợi ý</span>
+              <div class="vocab-tags">${vocabItems}</div>
+            </div>
+
+            <div class="record-area">
+              <div class="controls-row" style="margin-bottom: 0;">
+                <button type="button" id="recBtn-${item.id}" class="btn-record" onclick="startSightRecording('${item.id}')" ${used ? "disabled" : ""}>
+                  ${used ? "Đã sử dụng lượt thu (1/1)" : "● Bắt đầu thu âm & Hiện văn bản"}
+                </button>
+                <button type="button" id="stopRecBtn-${item.id}" class="btn-stop-record" onclick="stopCurrentRecording('${item.id}')" disabled>
+                  ■ Dừng thu
+                </button>
+                <span id="recStatus-${item.id}" class="record-status ${used ? "done" : ""}">
+                  ${used ? "✓ Đã khóa lượt thu (1/1)" : "Chưa bắt đầu"}
+                </span>
+              </div>
+              <audio id="audioPreview-${item.id}" controls style="display: none;"></audio>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // ==========================================
+    // 5. PHÁT ÂM ĐỀ BÀI DỊCH NỐI TIẾP (WEB SPEECH API)
+    // ==========================================
+    function pickVoice(langCode) {
+      if (!cachedVoices.length) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+      if (langCode === "en-GB") {
+        return (
+          cachedVoices.find(v => v.lang === "en-GB" && /male|daniel|ryan|george|arthur|oliver/i.test(v.name)) ||
+          cachedVoices.find(v => v.lang === "en-GB") ||
+          cachedVoices.find(v => v.lang.startsWith("en"))
+        );
+      } else {
+        return (
+          cachedVoices.find(v => v.lang.startsWith("vi") && /hoaimy|female|linh|mai|an/i.test(v.name)) ||
+          cachedVoices.find(v => v.lang.startsWith("vi"))
+        );
+      }
+    }
+
+    function togglePlayAudio(segmentId) {
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt của bạn không hỗ trợ đọc văn bản tự động (Web Speech API). Vui lòng dùng Google Chrome.");
+        return;
+      }
+
+      const btnEl = document.getElementById(`playBtn-${segmentId}`);
+
+      if (currentPlayingId === segmentId && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        currentPlayingId = null;
+        resetPlayButtonLabel(segmentId);
+        return;
+      }
+
+      const used = getListenCount(segmentId);
+      if (used >= MAX_LISTEN_COUNT) {
+        updateListenUI(segmentId);
+        return;
+      }
+
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        if (currentPlayingId !== null) {
+          resetPlayButtonLabel(currentPlayingId);
+        }
+      }
+
+      const segment = segmentsData.find(s => s.id === segmentId);
+      if (!segment) return;
+
+      incrementListenCount(segmentId);
+
+      const utterance = new SpeechSynthesisUtterance(segment.script);
+      utterance.lang = segment.lang;
+      utterance.rate = SPEECH_RATE;
+
+      const selectedVoice = pickVoice(segment.lang);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+
+      currentPlayingId = segmentId;
+      btnEl.classList.add("playing");
+      btnEl.textContent = "■ Dừng nghe";
+
+      utterance.onend = () => {
+        if (currentPlayingId === segmentId) {
+          currentPlayingId = null;
+          resetPlayButtonLabel(segmentId);
+        }
+      };
+
+      utterance.onerror = () => {
+        if (currentPlayingId === segmentId) {
+          currentPlayingId = null;
+          resetPlayButtonLabel(segmentId);
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function resetPlayButtonLabel(segmentId) {
+      const used = getListenCount(segmentId);
+      const btnEl = document.getElementById(`playBtn-${segmentId}`);
+      if (!btnEl) return;
+
+      btnEl.classList.remove("playing");
+      if (used >= MAX_LISTEN_COUNT) {
+        btnEl.disabled = true;
+        btnEl.textContent = "Đã hết lượt nghe";
+      } else {
+        btnEl.textContent = `▶ Nghe đoạn ${segmentId}`;
+      }
+    }
+
+    // ==========================================
+    // 6. THU ÂM ĐA NỀN TẢNG (CONSECUTIVE & SIGHT)
+    // ==========================================
+    function getSupportedMimeType() {
+      if (typeof MediaRecorder === "undefined") return "";
+      const types = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/mp4",
+        "audio/aac"
+      ];
+      for (const t of types) {
+        if (MediaRecorder.isTypeSupported(t)) return t;
+      }
+      return "";
+    }
+
+    async function startConsecutiveRecording(segmentId) {
+      if (activeRecorder && activeRecorder.state === "recording") {
+        alert('Bạn đang thu âm một mục khác. Vui lòng bấm "Dừng thu" trước khi chuyển tiếp.');
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Trình duyệt không hỗ trợ thu âm hoặc trang web chưa chạy qua HTTPS.");
+        return;
+      }
+
+      const key = `seg_${segmentId}`;
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = getSupportedMimeType();
+        const options = mimeType ? { mimeType } : {};
+        const mediaRecorder = new MediaRecorder(stream, options);
+        const chunks = [];
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const finalMime = mediaRecorder.mimeType || mimeType || "audio/webm";
+          const blob = new Blob(chunks, { type: finalMime });
+          const audioUrl = URL.createObjectURL(blob);
+
+          if (recordingsMap[key] && recordingsMap[key].url) {
+            URL.revokeObjectURL(recordingsMap[key].url);
+          }
+
+          recordingsMap[key] = { blob, mimeType: finalMime, url: audioUrl };
+
+          const audioEl = document.getElementById(`audioPreview-${key}`);
+          audioEl.src = audioUrl;
+          audioEl.style.display = "block";
+
+          const statusEl = document.getElementById(`recStatus-${key}`);
+          statusEl.textContent = "✓ Đã lưu bản thu (có thể nghe lại hoặc thu lại)";
+          statusEl.className = "record-status done";
+
+          document.getElementById(`recBtn-${key}`).disabled = false;
+          document.getElementById(`recBtn-${key}`).textContent = "● Thu lại";
+          document.getElementById(`stopRecBtn-${key}`).disabled = true;
+
+          stream.getTracks().forEach(track => track.stop());
+          activeRecorder = null;
+          activeRecordingKey = null;
+        };
+
+        activeRecorder = mediaRecorder;
+        activeRecordingKey = key;
+        mediaRecorder.start();
+
+        document.getElementById(`recBtn-${key}`).disabled = true;
+        document.getElementById(`stopRecBtn-${key}`).disabled = false;
+
+        const statusEl = document.getElementById(`recStatus-${key}`);
+        statusEl.textContent = "● Đang thu âm...";
+        statusEl.className = "record-status recording";
+      } catch (err) {
+        alert("Không thể truy cập micro. Vui lòng cấp quyền sử dụng micro cho trình duyệt và thử lại.");
+      }
+    }
+
+    async function startSightRecording(sightId) {
+      if (isSightUsed(sightId)) {
+        alert("Bạn đã sử dụng lượt thu duy nhất cho phần dịch nhìn này.");
+        return;
+      }
+
+      if (activeRecorder && activeRecorder.state === "recording") {
+        alert('Bạn đang thu âm một mục khác. Vui lòng bấm "Dừng thu" trước khi bắt đầu phần dịch nhìn.');
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Trình duyệt không hỗ trợ thu âm hoặc trang web chưa chạy qua HTTPS.");
+        return;
+      }
+
+      const sightItem = sightData.find(s => s.id === sightId);
+      if (!sightItem) return;
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = getSupportedMimeType();
+        const options = mimeType ? { mimeType } : {};
+        const mediaRecorder = new MediaRecorder(stream, options);
+        const chunks = [];
+
+        // Khóa ngay lượt dùng để chống F5 sau khi đã nhìn thấy đề
+        markSightUsed(sightId);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          if (activeSightTimer) {
+            clearInterval(activeSightTimer);
+            activeSightTimer = null;
+          }
+
+          const finalMime = mediaRecorder.mimeType || mimeType || "audio/webm";
+          const blob = new Blob(chunks, { type: finalMime });
+          const audioUrl = URL.createObjectURL(blob);
+
+          recordingsMap[sightId] = { blob, mimeType: finalMime, url: audioUrl };
+
+          // Ẩn lại văn bản sau khi hoàn tất thu âm
+          const passageBox = document.getElementById(`passageBox-${sightId}`);
+          const placeholder = document.getElementById(`placeholder-${sightId}`);
+          const textEl = document.getElementById(`sightText-${sightId}`);
+
+          passageBox.classList.remove("active");
+          textEl.textContent = "";
+          textEl.style.display = "none";
+          placeholder.innerHTML = "<strong>Phần dịch nhìn đã kết thúc và văn bản đã được đóng lại.</strong><span>Bản thu âm của bạn đã được lưu. Hãy nghe lại bên dưới và bấm Nộp bài ở cuối trang.</span>";
+          placeholder.style.display = "block";
+
+          const audioEl = document.getElementById(`audioPreview-${sightId}`);
+          audioEl.src = audioUrl;
+          audioEl.style.display = "block";
+
+          const recBtn = document.getElementById(`recBtn-${sightId}`);
+          recBtn.disabled = true;
+          recBtn.textContent = "Đã hoàn thành (Chỉ thu 1 lần)";
+
+          document.getElementById(`stopRecBtn-${sightId}`).disabled = true;
+
+          const statusEl = document.getElementById(`recStatus-${sightId}`);
+          statusEl.textContent = "✓ Đã lưu bản thu dịch nhìn";
+          statusEl.className = "record-status done";
+
+          stream.getTracks().forEach(track => track.stop());
+          activeRecorder = null;
+          activeRecordingKey = null;
+        };
+
+        activeRecorder = mediaRecorder;
+        activeRecordingKey = sightId;
+        mediaRecorder.start();
+
+        // Hiển thị văn bản ngay khi micro bắt đầu thu
+        const passageBox = document.getElementById(`passageBox-${sightId}`);
+        const placeholder = document.getElementById(`placeholder-${sightId}`);
+        const textEl = document.getElementById(`sightText-${sightId}`);
+
+        placeholder.style.display = "none";
+        textEl.textContent = sightItem.text;
+        textEl.style.display = "block";
+        passageBox.classList.add("active");
+
+        const recBtn = document.getElementById(`recBtn-${sightId}`);
+        recBtn.disabled = true;
+        recBtn.textContent = "● Đang thu âm dịch nhìn...";
+        document.getElementById(`stopRecBtn-${sightId}`).disabled = false;
+
+        const statusEl = document.getElementById(`recStatus-${sightId}`);
+        statusEl.textContent = "● Đang thu âm (tự động dừng sau 2 phút)...";
+        statusEl.className = "record-status recording";
+
+        // Bắt đầu đếm ngược 120 giây
+        let remaining = SIGHT_DURATION_SECONDS;
+        const timerEl = document.getElementById(`timer-${sightId}`);
+        timerEl.textContent = `⏱ Thời gian còn lại: ${formatSeconds(remaining)}`;
+
+        activeSightTimer = setInterval(() => {
+          remaining -= 1;
+          if (remaining <= 20) {
+            timerEl.classList.add("urgent");
+          }
+          if (remaining <= 0) {
+            timerEl.textContent = "⏱ Thời gian còn lại: 00:00 (Hết giờ)";
+            clearInterval(activeSightTimer);
+            activeSightTimer = null;
+            if (activeRecorder && activeRecordingKey === sightId && activeRecorder.state === "recording") {
+              activeRecorder.stop();
+            }
+          } else {
+            timerEl.textContent = `⏱ Thời gian còn lại: ${formatSeconds(remaining)}`;
+          }
+        }, 1000);
+
+      } catch (err) {
+        alert("Không thể truy cập micro. Vui lòng cấp quyền sử dụng micro cho trình duyệt và thử lại.");
+      }
+    }
+
+    function stopCurrentRecording(key) {
+      if (activeRecorder && activeRecordingKey === key && activeRecorder.state === "recording") {
+        activeRecorder.stop();
+      }
+    }
+
+    // ==========================================
+    // 7. CHUYỂN BASE64 & NỘP BÀI VỀ GOOGLE APPS SCRIPT
+    // ==========================================
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function submitAllRecordings() {
+      if (activeRecorder && activeRecorder.state === "recording") {
+        alert("Vui lòng dừng thu âm phần hiện tại trước khi nộp bài.");
+        return;
+      }
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes("DAN_LINK_WEB_APP")) {
+        alert("Hệ thống chưa được gắn link Google Apps Script (/exec). Vui lòng cấu hình SCRIPT_URL.");
+        return;
+      }
+
+      const className = document.getElementById("className").value.trim();
+      const fullName = document.getElementById("fullName").value.trim();
+      const studentId = document.getElementById("studentId").value.trim();
+
+      if (!className || !fullName || !studentId) {
+        alert("Vui lòng điền đầy đủ thông tin: Lớp học, Họ và tên, và Mã sinh viên.");
+        return;
+      }
+
+      const totalParts = segmentsData.length + sightData.length;
+      const recordedCount = Object.keys(recordingsMap).length;
+
+      if (recordedCount === 0) {
+        alert("Bạn chưa thu âm phần nào. Vui lòng thu âm trước khi nộp bài.");
+        return;
+      }
+
+      if (recordedCount < totalParts) {
+        const confirmPartial = confirm(
+          `Bạn mới hoàn thành ${recordedCount}/${totalParts} phần (gồm ${segmentsData.length} đoạn dịch nối tiếp và ${sightData.length} đoạn dịch nhìn). Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`
+        );
+        if (!confirmPartial) return;
+      }
+
+      const submitBtn = document.getElementById("submitBtn");
+      const feedbackEl = document.getElementById("submitFeedback");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang xử lý và tải âm thanh lên hệ thống (vui lòng không tắt trang)...";
+      feedbackEl.style.display = "none";
+
+      try {
+        const recordingsPayload = [];
+
+        // 1. Đóng gói 10 đoạn Dịch nối tiếp
+        for (let i = 0; i < segmentsData.length; i++) {
+          const seg = segmentsData[i];
+          const key = `seg_${seg.id}`;
+          const rec = recordingsMap[key];
+          if (rec && rec.blob) {
+            const base64 = await blobToBase64(rec.blob);
+            recordingsPayload.push({
+              segmentName: `Consecutive_Doan${seg.id}`,
+              base64: base64,
+              mimeType: rec.mimeType
+            });
+          } else {
+            recordingsPayload.push({
+              segmentName: `Consecutive_Doan${seg.id}`,
+              base64: null
+            });
+          }
+        }
+
+        // 2. Đóng gói 2 đoạn Dịch nhìn (Sight Translation)
+        for (let i = 0; i < sightData.length; i++) {
+          const sight = sightData[i];
+          const rec = recordingsMap[sight.id];
+          if (rec && rec.blob) {
+            const base64 = await blobToBase64(rec.blob);
+            recordingsPayload.push({
+              segmentName: sight.fileKey,
+              base64: base64,
+              mimeType: rec.mimeType
+            });
+          } else {
+            recordingsPayload.push({
+              segmentName: sight.fileKey,
+              base64: null
+            });
+          }
+        }
+
+        const payload = {
+          className,
+          fullName,
+          studentId,
+          recordings: recordingsPayload
+        };
+
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const resultText = await response.text();
+        let resultJson = null;
+        try {
+          resultJson = JSON.parse(resultText);
+        } catch (_) {}
+
+        if (resultJson && resultJson.status === "error") {
+          throw new Error(resultJson.message || "Lỗi từ máy chủ Google Apps Script.");
+        }
+
+        feedbackEl.textContent = "✅ Nộp bài thành công! Toàn bộ bài dịch nối tiếp và dịch nhìn của bạn đã được lưu vào hệ thống.";
+        feedbackEl.className = "submit-feedback success";
+        feedbackEl.style.display = "block";
+        submitBtn.textContent = "Đã nộp bài thành công";
+
+      } catch (err) {
+        feedbackEl.textContent = "❌ Nộp bài thất bại: " + err.message + ". Vui lòng kiểm tra kết nối mạng và bấm Nộp lại.";
+        feedbackEl.className = "submit-feedback error";
+        feedbackEl.style.display = "block";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Thử Nộp Lại Bài Thu Âm";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
